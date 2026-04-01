@@ -1,0 +1,119 @@
+Onelab AI Fitness Assessment – Coding Thread
+
+Goal:
+Build a simple Python Streamlit application that:
+- Generates synthetic platform transactions
+- Generates synthetic bank settlements
+- Plants required mismatch cases
+- Reconciles both datasets
+- Shows mismatch report
+
+Initial approach:
+- Create app.py
+- Use pandas DataFrames
+- Use Streamlit for frontend
+- Keep everything in one file for simplicity
+
+Libraries used:
+- pandas
+- streamlit
+
+Setup issues encountered:
+- Tried running: pip install pandas streamlit
+- Got error: 'pip' is not recognized as an internal or external command
+- Realized pip was not available directly in PATH
+- Switched to using:
+  py -m pip install pandas streamlit
+- This worked
+
+Running issue:
+- Used:
+  py -m streamlit run app.py
+- Streamlit launched successfully
+- Browser opened on localhost
+
+App structure implemented:
+1. generate_transactions()
+   - Created platform transactions dataset
+   - Added transaction IDs, amounts, dates, and types
+   - Included:
+     - TXN1004 for rounding issue
+     - TXN1005 for next month settlement
+     - REF2001 for refund without original
+
+2. generate_settlements()
+   - Created bank settlements dataset
+   - Added settlement IDs, amounts, and dates
+   - Included:
+     - TXN1004 with slight amount mismatch
+     - TXN1005 settled in next month
+     - TXN1006 duplicate settlement
+
+3. reconcile()
+   - Compared transactions and settlements
+   - Logic added for:
+     - Missing settlement
+     - Duplicate settlement
+     - Settled next month
+     - Refund without original
+     - Rounding difference
+
+UI implemented:
+- Title: Payment Reconciliation Dashboard
+- Displayed platform transactions table
+- Displayed bank settlements table
+- Added "Run Reconciliation" button
+- Added summary metrics:
+  - Total Transactions
+  - Total Settlements
+  - Matched Records
+  - Mismatches Found
+- Added mismatch report table
+- Added total amount comparison table
+
+Issue found during testing:
+- App initially showed only 3 mismatches instead of required 4
+- Missing mismatch was "Rounding Difference"
+- Problem was caused by logic using:
+  round(txn_amount, 2) != round(settle_amount, 2)
+
+Correction made:
+- Replaced rounding logic with:
+  if abs(txn_amount - settle_amount) > 0 and abs(txn_amount - settle_amount) < 1:
+- This correctly captures small rounding differences
+
+Expected final mismatches:
+1. TXN1004 → Rounding Difference
+2. TXN1005 → Settled Next Month
+3. TXN1006 → Duplicate Settlement
+4. REF2001 → Refund Without Original
+
+Files created:
+- app.py
+- requirements.txt
+- README.md
+- assumptions.md
+- test_cases.md
+- distilled_prompt.txt
+- production_limitations.txt
+- brainstorming_thread.txt
+- coding_thread.txt
+
+Final verification steps:
+- Run app
+- Click "Run Reconciliation"
+- Check if all 4 mismatch types are displayed
+- Take screenshots
+- Record demo video
+- Zip project folder
+
+What was intentionally kept simple:
+- No database
+- No authentication
+- No advanced financial rules
+- No partial settlement handling
+- No real CSV upload
+- No production-grade matching engine
+
+Reason for simplicity:
+The goal was to clearly solve the reconciliation problem within assessment time and show required mismatch cases in a clean, understandable way.

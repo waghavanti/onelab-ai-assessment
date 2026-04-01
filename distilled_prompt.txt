@@ -1,0 +1,24 @@
+Build a simple Python Streamlit application for payment reconciliation.
+
+Requirements:
+
+* Generate fake platform transactions and bank settlements using pandas.
+* Platform transactions are recorded instantly.
+* Bank settlements happen 1–2 days later.
+* At month end, transactions and settlements should reconcile.
+
+Include these specific mismatch cases:
+
+1. A transaction settled in the following month
+2. A rounding difference that only appears when summed
+3. A duplicate entry in one dataset
+4. A refund with no matching original transaction
+
+The app should:
+
+* Display both datasets
+* Reconcile them using transaction_id, amount, and dates
+* Detect and categorize mismatches
+* Show a summary report and mismatch table
+
+Keep the code simple, readable, and beginner-friendly.

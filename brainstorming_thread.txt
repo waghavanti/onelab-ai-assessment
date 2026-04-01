@@ -1,0 +1,83 @@
+Onelab AI Fitness Assessment – Brainstorming Thread
+
+Initial understanding:
+- Need to solve a reconciliation problem between platform transactions and bank settlements.
+- Platform records payment instantly.
+- Bank settles after 1–2 days.
+- At month end, both should match.
+- Need to generate my own data.
+- Need to intentionally include specific mismatch scenarios.
+
+What the problem is asking:
+- Build a small system or app that compares two datasets.
+- Show why books do not balance.
+- Identify exact mismatch types.
+- Explain assumptions.
+- Submit not only code, but also thinking process and AI usage.
+
+Required mismatch cases to include:
+1. A transaction that settled in the following month
+2. A rounding difference that only appears when summed
+3. A duplicate entry in one dataset
+4. A refund with no matching original transaction
+
+Initial thoughts:
+- Use Python because it is simple and suitable for data comparison.
+- Use pandas for handling datasets.
+- Use Streamlit for quick UI and easier demo.
+- Generate small synthetic datasets manually rather than random large datasets.
+- Keep logic simple and explainable instead of trying to make it too advanced.
+
+Possible data structure:
+Platform Transactions:
+- transaction_id
+- amount
+- transaction_date
+- type
+
+Bank Settlements:
+- transaction_id
+- settlement_amount
+- settlement_date
+
+Possible logic:
+- Match records using transaction_id
+- Compare amounts
+- Compare dates
+- Check if settlement month is different
+- Check duplicates in bank data
+- Check refunds without original transaction
+- Show total mismatch summary
+
+Assumptions considered:
+- Transaction IDs are unique
+- Bank settlements happen 1–2 days later
+- Refunds are negative amounts
+- Currency is INR
+- Bank data may contain duplicates
+- Settlement amounts may be rounded to 2 decimals
+
+Questions/doubts I had:
+- Should I build only Python script or UI too?
+- How to clearly show rounding mismatch if it is very small?
+- How to make the app look presentable in short time?
+- What exactly should go into brainstorming thread and coding thread?
+- Do I need deployment or is local output enough?
+
+Decision:
+- Build a simple Streamlit dashboard
+- Keep the app focused on required mismatch cases
+- Show summary metrics and mismatch report
+- Submit clean project files but keep brainstorming and coding logs raw as asked
+
+Final plan:
+1. Create assumptions
+2. Create fake transactions dataset
+3. Create fake bank settlements dataset
+4. Insert required mismatch cases
+5. Write reconciliation logic
+6. Build Streamlit UI
+7. Test required cases
+8. Take screenshots
+9. Make short demo video
+10. Submit zip + docs + threads
